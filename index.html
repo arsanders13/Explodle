@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explodle — Daily Bomb Defusal Trivia Game</title>
+  <meta name="description" content="Play Explodle, the free daily 2-minute bomb-defusal trivia game! Untangle 7 braided category wires across 18 rapid-fire answers before the clock hits zero." />
+  <meta name="keywords" content="explodle, daily trivia game, bomb defusal game, wordle alternative, daily puzzle game, browser trivia game" />
+  <meta name="theme-color" content="#181e1b" />
+  <link rel="icon" type="image/png" href="assets/partner-bomb.png" />
+  <link rel="apple-touch-icon" href="assets/partner-bomb.png" />
+  <link rel="canonical" href="https://explodle.com/" />
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Explodle" />
+  <meta property="og:title" content="Explodle — Daily Bomb Defusal Trivia Game" />
+  <meta property="og:description" content="Defuse today's bomb in 2 minutes! Untangle 7 braided trivia wires across 18 answers—wrong guesses have no time penalty." />
+  <meta property="og:url" content="https://explodle.com/" />
+  <meta property="og:image" content="https://explodle.com/assets/partner-bomb.png" />
+
+  <!-- Twitter / X Share Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Explodle — Daily Bomb Defusal Trivia Game" />
+  <meta name="twitter:description" content="Can you untangle and snip all 7 trivia wires in 2 minutes? Play today's Daily Bomb!" />
+  <meta name="twitter:image" content="https://explodle.com/assets/partner-bomb.png" />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Explodle",
+      "url": "https://explodle.com/",
+      "description": "A daily 2-minute bomb-defusal trivia game where players untangle 7 braided category wires across 18 answers.",
+      "genre": ["Trivia", "Puzzle", "Daily Word Game"],
+      "playMode": "SinglePlayer",
+      "applicationCategory": "Game",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
+
+  <!-- Fitting bunker-stencil + monospace fonts (with instant local fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- =======================================================================
+       GOOGLE ADSENSE SITE VERIFICATION TAG (Uncomment when applying to AdSense)
+       Note: GA4 & AdSense units can also be configured in js/launch-config.js,
+       but Google AdSense's review bot checks this static <head> tag first!
+       ======================================================================= -->
+  <!--
+  <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- =======================================================================
+       HACKER BUNKER SURROUNDINGS:
+       Her isolated hand-drawn widgets, scattered 2:00 clocks, her drawn
+       "Explodle" title, plus optional extra bunker/hacker-space decor!
+       ======================================================================= -->
+  <div class="bunker-backdrop" aria-hidden="true">
+
+    <!-- Visible semi-transparent blueprint squares -->
+    <div class="draft-square draft-sq-1"></div>
+    <div class="draft-square draft-sq-2"></div>
+    <div class="draft-square draft-sq-3"></div>
+    <div class="draft-square draft-sq-4"></div>
+
+    <!-- 1. SECOND "Explodle" in her EXACT hand-drawn appearance (taped blueprint note, top-left) -->
+    <div class="pinned-widget pinned-drawn-title">
+      <span class="tape-strip"></span>
+      <img src="assets/partner-title.png" alt="" class="widget-img widget-title-img" />
+    </div>
+
+    <!-- 2. Isolated 3-Wire Widget + "Total needed 6" (taped top-right) -->
+    <div class="pinned-widget pinned-3wire">
+      <span class="tape-strip"></span>
+      <img src="assets/partner-widget-3wire.png" alt="" class="widget-img" />
+    </div>
+
+    <!-- 3. Isolated Green Knot Widget (taped mid-left) -->
+    <div class="pinned-widget pinned-green-knot">
+      <span class="tape-strip"></span>
+      <img src="assets/partner-widget-green-knot.png" alt="" class="widget-img" />
+    </div>
+
+    <!-- 4. Isolated Red/Blue 2-Wire Widget (taped lower-right) -->
+    <div class="pinned-widget pinned-2wire">
+      <span class="tape-strip"></span>
+      <img src="assets/partner-widget-2wire.png" alt="" class="widget-img" />
+    </div>
+
+    <!-- 5. Isolated "Type here!" Widget (taped bottom-left) -->
+    <div class="pinned-widget pinned-typebox">
+      <span class="tape-strip"></span>
+      <img src="assets/partner-widget-typebox.png" alt="" class="widget-img" />
+    </div>
+
+    <!-- 6. Scattered unaltered 2:00 Clocks around the bunker walls -->
+    <img src="assets/partner-clock.png" alt="" class="scattered-clock clock-scatter-1" />
+    <img src="assets/partner-clock.png" alt="" class="scattered-clock clock-scatter-2" />
+    <img src="assets/partner-clock.png" alt="" class="scattered-clock clock-scatter-3" />
+
+    <!-- Background Bunker Cables Layer (sweeping around ceiling, sides & floor — NEVER over the Explodle title!) -->
+    <svg class="bunker-wires-layer" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top ceiling swooping bundle (stays cleanly across upper center-left & center-right, away from top-left title!) -->
+      <path d="M 310 -12 C 440 72, 610 78, 760 -10" stroke="#0b0e0c" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 310 -12 C 440 72, 610 78, 760 -10" stroke="#2c3530" stroke-width="5.5" stroke-linecap="round"/>
+
+      <path d="M 380 -14 C 520 92, 695 88, 865 -12" stroke="#0b0e0c" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 380 -14 C 520 92, 695 88, 865 -12" stroke="rgba(255, 56, 76, 0.52)" stroke-width="4.5" stroke-linecap="round"/>
+
+      <path d="M 650 -14 C 810 82, 975 76, 1140 -10" stroke="#0b0e0c" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 650 -14 C 810 82, 975 76, 1140 -10" stroke="rgba(28, 156, 255, 0.48)" stroke-width="4.5" stroke-linecap="round"/>
+
+      <path d="M 880 -10 C 1020 66, 1180 72, 1340 -8" stroke="#0b0e0c" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 880 -10 C 1020 66, 1180 72, 1340 -8" stroke="rgba(255, 202, 24, 0.42)" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Left bunker wall sweeping cables (start well below top-left title, swoop behind mid/lower left) -->
+      <path d="M -16 320 C 78 360, 42 520, 142 610 C 190 652, 110 760, -14 820" stroke="#0b0e0c" stroke-width="11" stroke-linecap="round"/>
+      <path d="M -16 320 C 78 360, 42 520, 142 610 C 190 652, 110 760, -14 820" stroke="rgba(23, 217, 111, 0.44)" stroke-width="5" stroke-linecap="round"/>
+
+      <path d="M -16 355 C 58 410, 92 500, 64 630 C 44 720, 145 805, 290 915" stroke="#0b0e0c" stroke-width="10" stroke-linecap="round"/>
+      <path d="M -16 355 C 58 410, 92 500, 64 630 C 44 720, 145 805, 290 915" stroke="rgba(255, 122, 20, 0.44)" stroke-width="4.5" stroke-linecap="round"/>
+
+      <path d="M -12 580 C 90 610, 165 710, 210 915" stroke="#0b0e0c" stroke-width="9" stroke-linecap="round"/>
+      <path d="M -12 580 C 90 610, 165 710, 210 915" stroke="rgba(178, 66, 255, 0.42)" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Right bunker wall sweeping cables -->
+      <path d="M 1456 260 C 1345 310, 1390 470, 1295 575 C 1235 642, 1345 770, 1456 835" stroke="#0b0e0c" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 1456 260 C 1345 310, 1390 470, 1295 575 C 1235 642, 1345 770, 1456 835" stroke="rgba(178, 66, 255, 0.44)" stroke-width="5" stroke-linecap="round"/>
+
+      <path d="M 1456 305 C 1380 375, 1320 480, 1365 620 C 1395 715, 1280 815, 1135 915" stroke="#0b0e0c" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 1456 305 C 1380 375, 1320 480, 1365 620 C 1395 715, 1280 815, 1135 915" stroke="rgba(255, 56, 76, 0.44)" stroke-width="4.5" stroke-linecap="round"/>
+
+      <!-- Lower floor trailing cables connecting left & right sides -->
+      <path d="M 240 912 C 470 835, 960 842, 1190 912" stroke="#0b0e0c" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 240 912 C 470 835, 960 842, 1190 912" stroke="#2d3631" stroke-width="4.8" stroke-linecap="round"/>
+
+      <path d="M 350 914 C 580 858, 860 860, 1080 914" stroke="#0b0e0c" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 350 914 C 580 858, 860 860, 1080 914" stroke="rgba(255, 202, 24, 0.38)" stroke-width="3.8" stroke-linecap="round"/>
+    </svg>
+
+    <!-- 7. Extra Optional Bunker / Hacker-Space Decor (easy to remove anytime!) -->
+    <div class="bunker-extra-decor">
+      <!-- Red Bunker Warning Beacon Light (top-right margin) -->
+      <div class="bunker-beacon">
+        <span class="beacon-bulb"></span>
+        <span class="beacon-label">SEC-07</span>
+      </div>
+
+      <!-- Left Hacker Oscilloscope & Wire Cutters -->
+      <svg class="bunker-doodle doodle-left" viewBox="0 0 230 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- CRT Oscilloscope -->
+        <g transform="translate(10, 42)">
+          <rect x="2" y="2" width="166" height="118" rx="10" fill="rgba(12, 20, 16, 0.45)" stroke="rgba(195, 224, 198, 0.32)" stroke-width="2.2"/>
+          <rect x="14" y="14" width="116" height="80" rx="6" fill="rgba(14, 46, 28, 0.42)" stroke="rgba(74, 222, 128, 0.42)" stroke-width="1.8"/>
+          <line x1="14" y1="54" x2="130" y2="54" stroke="rgba(74, 222, 128, 0.2)" stroke-width="1"/>
+          <path d="M 18 56 Q 34 20, 50 54 T 82 52 T 114 38 L 126 54" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+          <circle cx="148" cy="34" r="8" stroke="rgba(245, 208, 120, 0.42)" stroke-width="1.8"/>
+          <circle cx="148" cy="62" r="8" stroke="rgba(245, 208, 120, 0.42)" stroke-width="1.8"/>
+          <text x="20" y="88" fill="rgba(74,222,128,0.65)" font-family="Space Mono, Consolas, monospace" font-size="8.5">FREQ://LIVE</text>
+        </g>
+
+        <!-- Circuit board traces -->
+        <path d="M 38 166 L 38 225 L 78 255 L 78 310" stroke="rgba(255, 202, 24, 0.26)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="78" cy="310" r="4.5" stroke="rgba(255, 202, 24, 0.45)" stroke-width="2"/>
+
+        <!-- Wire Cutters Sketch -->
+        <g transform="translate(18, 345) rotate(-14)">
+          <path d="M 42 22 C 38 6, 52 2, 58 16 L 52 38 Z" fill="rgba(180,190,196,0.16)" stroke="rgba(220,228,220,0.42)" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M 70 22 C 74 6, 60 2, 54 16 L 60 38 Z" fill="rgba(180,190,196,0.16)" stroke="rgba(220,228,220,0.42)" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="56" cy="38" r="5" fill="rgba(255, 202, 24, 0.3)" stroke="rgba(220,228,220,0.48)" stroke-width="1.8"/>
+          <path d="M 51 42 C 34 72, 24 106, 30 138" stroke="rgba(255, 76, 94, 0.52)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M 61 42 C 78 72, 88 106, 82 138" stroke="rgba(255, 76, 94, 0.52)" stroke-width="9" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <!-- Right Hacker Terminal Log & Frequency Dial -->
+      <svg class="bunker-doodle doodle-right" viewBox="0 0 230 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(46, 175)">
+          <rect x="0" y="0" width="166" height="112" rx="6" fill="rgba(10, 14, 12, 0.44)" stroke="rgba(214,225,212,0.24)" stroke-width="1.8"/>
+          <circle cx="14" cy="14" r="3" fill="rgba(255, 56, 76, 0.55)"/>
+          <circle cx="25" cy="14" r="3" fill="rgba(255, 202, 24, 0.55)"/>
+          <circle cx="36" cy="14" r="3" fill="rgba(40, 199, 111, 0.55)"/>
+          <line x1="0" y1="25" x2="166" y2="25" stroke="rgba(214,225,212,0.16)" stroke-width="1.2"/>
+          <text x="12" y="45" fill="rgba(74,222,128,0.58)" font-family="Space Mono, Consolas, monospace" font-size="9">&gt; BUNKER_BAY_04</text>
+          <text x="12" y="63" fill="rgba(214,225,212,0.44)" font-family="Space Mono, Consolas, monospace" font-size="8.5">&gt; WIRES: 07 LIVE</text>
+          <text x="12" y="81" fill="rgba(255,202,24,0.52)" font-family="Space Mono, Consolas, monospace" font-size="8.5">&gt; BRAIDS: 03 LOCK</text>
+          <text x="12" y="99" fill="rgba(255,76,94,0.58)" font-family="Space Mono, Consolas, monospace" font-size="8.5">&gt; TIMER: ARMED _</text>
+        </g>
+
+        <!-- Frequency Dial -->
+        <g transform="translate(88, 336)">
+          <circle cx="54" cy="54" r="46" fill="rgba(18, 24, 20, 0.38)" stroke="rgba(245, 208, 120, 0.32)" stroke-width="2.2"/>
+          <circle cx="54" cy="54" r="30" stroke="rgba(245, 208, 120, 0.2)" stroke-width="1.4" stroke-dasharray="4 4"/>
+          <line x1="54" y1="54" x2="80" y2="32" stroke="rgba(255, 76, 94, 0.65)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="54" cy="54" r="4.5" fill="rgba(255, 202, 24, 0.65)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       HOME / INTRO SCREEN (No giant picture box — open Explodle + Bomb +
+       her hand-drawn Explodle stamp + clean bunker launch panel!)
+       ======================================================================= -->
+  <section id="home-screen" class="home-screen" aria-label="Explodle Intro Screen">
+    <!-- Fitting bold Explodle title outside any rectangle + her unaltered bomb right next to it -->
+    <div class="open-hero-header">
+      <h1 class="open-brand-text">EXPLODLE</h1>
+      <img src="assets/partner-bomb.png" alt="Explodle Bomb" class="open-bomb-art" />
+    </div>
+
+    <div class="home-card">
+      <div class="home-header-row">
+        <span class="brand-subtitle">BUNKER DEFUSAL • 7 WIRES • 18 ANSWERS</span>
+        <img src="assets/partner-title.png" alt="Explodle hand-drawn logo" class="home-drawn-signature" />
+      </div>
+
+      <p class="home-tagline">
+        Untangle and snip all 7 colored wires before the 2:00 timer hits zero! Stuck on a category? Keep answering its braided neighbor to unravel it down to 1 final snip.
+      </p>
+
+      <!-- Clickable Unaltered Bomb = PLAY DAILY BOMB Button! -->
+      <button type="button" id="btn-home-play-daily" class="bomb-start-btn" aria-label="Play Daily Bomb">
+        <img src="assets/partner-bomb.png" alt="Click to Play Daily Bomb" class="bomb-start-img" />
+        <span class="bomb-start-label">PLAY DAILY BOMB</span>
+      </button>
+
+      <div class="home-secondary-btns">
+        <button type="button" id="btn-home-random-pro" class="btn-primary btn-amber">
+          NEW RANDOM BOMB <span class="pro-pill">PRO</span>
+        </button>
+        <button type="button" id="btn-home-rules" class="btn-secondary">
+          HOW TO PLAY
+        </button>
+      </div>
+
+      <!-- Live Bunker Stats Strip on Home Screen -->
+      <div class="home-stats-strip" aria-label="Your Stats">
+        <div class="home-stat-cell">
+          <span id="home-stat-played" class="home-stat-num">0</span>
+          <span class="home-stat-lbl">PLAYED</span>
+        </div>
+        <div class="home-stat-cell">
+          <span id="home-stat-wins" class="home-stat-num">0</span>
+          <span class="home-stat-lbl">WINS</span>
+        </div>
+        <div class="home-stat-cell">
+          <span id="home-stat-winrate" class="home-stat-num">0%</span>
+          <span class="home-stat-lbl">WIN %</span>
+        </div>
+        <div class="home-stat-cell">
+          <span id="home-stat-streak" class="home-stat-num">0</span>
+          <span class="home-stat-lbl">STREAK</span>
+        </div>
+        <div class="home-stat-cell">
+          <span id="home-stat-best" class="home-stat-num">0</span>
+          <span class="home-stat-lbl">BEST</span>
+        </div>
+      </div>
+
+      <p id="home-date-note" class="home-date-note">1 fresh Daily Bomb every day</p>
+      <a href="privacy.html" class="footer-legal-link">Privacy Policy &amp; Terms</a>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       MAIN GAME SCREEN
+       ======================================================================= -->
+  <div id="game-screen" class="game-screen hidden">
+    <!-- Top Bar: "EXPLODLE" in fitting bunker font OUTSIDE any rectangle + unaltered bomb right beside it -->
+    <header class="topbar">
+      <div class="brand-group">
+        <button type="button" id="fallback-logo-badge" class="open-topbar-brand" title="Back to Home Screen">
+          <span class="open-brand-text open-brand-sm">EXPLODLE</span>
+          <img src="assets/partner-bomb.png" alt="Explodle Bomb" class="topbar-bomb-art" />
+        </button>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" id="btn-mode-daily" class="nav-btn is-active">DAILY BOMB</button>
+        <button type="button" id="btn-mode-practice" class="nav-btn">
+          NEW RANDOM BOMB <span class="pro-pill">PRO</span>
+        </button>
+        <button type="button" id="btn-demo-untwist" class="nav-btn nav-btn-demo hidden" title="Test untwisting the selected wire by 1 step">TEST UNTWIST (+1)</button>
+        <button type="button" id="btn-open-rules" class="nav-btn">HOW TO PLAY</button>
+      </div>
+    </header>
+
+    <!-- Main Bomb Casing -->
+    <main id="bomb-chassis" class="bomb-chassis">
+      <div class="hazard-trim"></div>
+
+      <!-- Top Status & Unaltered 2:00 / Live Countdown Clock -->
+      <section class="hud-row" aria-label="Bomb Timer and Progress">
+        <div class="hud-meta-left">
+          <span class="hud-label">BOMB MODE</span>
+          <span id="bomb-seed-label" class="hud-value">DAILY BOMB</span>
+          <span id="bomb-status-chip" class="status-chip status-standby">TYPE AN ANSWER TO START CLOCK</span>
+        </div>
+
+        <div class="hud-center-clock-group">
+          <div id="partner-clock-standby" class="partner-clock-wrap">
+            <img src="assets/partner-clock.png" alt="2:00" class="hud-clock-art" />
+          </div>
+          <div id="led-timer-housing" class="led-timer-housing hidden">
+            <div id="led-timer" class="led-timer">02:00</div>
+          </div>
+        </div>
+
+        <div class="hud-meta-right">
+          <span class="hud-label">PROGRESS</span>
+          <span id="bomb-progress-readout" class="hud-value">0/7 WIRES SNIPPED (0/18 ANSWERS)</span>
+          <span class="hud-label">WRONG GUESSES HAVE NO PENALTY</span>
+        </div>
+      </section>
+
+      <!-- Full-Width Physical Over-and-Under Braided Wires Board -->
+      <section class="wiring-bay-container" aria-label="Tangled Wires Board">
+        <svg id="wiring-bay-svg" viewBox="0 0 940 405" preserveAspectRatio="xMidYMid meet"></svg>
+      </section>
+
+      <!-- 7 Wire Category Buttons Grouped by Tangle -->
+      <section id="wire-selector-strip" class="wire-selector-strip" aria-label="Wire Category Selector"></section>
+
+      <!-- Rapid-Fire Typed Answer Box (NO HINTS) -->
+      <section id="input-console-box" class="input-console-box" aria-label="Answer Input Box">
+        <div class="console-header-row">
+          <span id="active-wire-badge" class="active-wire-badge">RED WIRE</span>
+          <span id="active-braid-status" class="active-braid-status">Braided with neighbor wire</span>
+        </div>
+
+        <h2 id="active-prompt-text" class="active-prompt-text">Select a wire to begin</h2>
+
+        <form id="answer-form" class="answer-form" autocomplete="off">
+          <input
+            type="text"
+            id="answer-input"
+            class="answer-input"
+            placeholder="Type an answer and hit Enter..."
+            aria-label="Type your answer"
+            autofocus
+          />
+          <button type="submit" class="answer-submit-btn">UNTWIST!</button>
+        </form>
+
+        <div class="console-footer-row">
+          <div id="accepted-answers-list" class="accepted-answers-list"></div>
+          <div id="console-feedback" class="console-feedback">READY!</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Non-Intrusive Display Ad Slot (auto-shown once AdSense is configured in js/launch-config.js) -->
+    <aside id="top-ad-slot" class="ad-slot-leaderboard hidden" aria-label="Sponsored Display Slot"></aside>
+
+    <footer class="site-footer">
+      <a href="privacy.html" class="footer-legal-link footer-legal-light">Privacy Policy &amp; Terms</a>
+    </footer>
+  </div>
+
+  <!-- Popup 1: How to Play -->
+  <div id="rules-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <div class="modal-card">
+      <div class="modal-tag">GAME RULES</div>
+      <h2 id="rules-title" class="results-title">HOW TO DEFUSE THE BOMB</h2>
+      <p class="modal-copy">
+        Snip all 7 category wires before the 2-minute clock runs out!
+      </p>
+      <div class="rules-list">
+        <div class="rule-item">
+          <strong>1. ALWAYS 18 TOTAL ANSWERS:</strong> Every bomb has 3 Tangles, and each tangle always takes <strong>6 answers</strong> (18 total).
+        </div>
+        <div class="rule-item">
+          <strong>2. MORE WIRES = FEWER PER CATEGORY:</strong> A <strong>2-Wire Tangle</strong> takes 3 answers per wire (2×3=6). A <strong>3-Wire Tangle</strong> only takes 2 answers per wire (3×2=6)!
+        </div>
+        <div class="rule-item">
+          <strong>3. UNTWIST YOUR NEIGHBOR:</strong> Struggling with a wire? Keep answering extra prompts on a wire braided with it! You'll uncoil the shared twists so the hard wire only needs <strong>1 final answer</strong> to snip!
+        </div>
+        <div class="rule-item">
+          <strong>4. FAST TYPING:</strong> Wrong guesses don't cost time—guess as fast as you can!
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" data-close-modal="rules-modal">GOT IT!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup 2: Explodle Pro (Paid Unlock for New Random Bombs) -->
+  <div id="pro-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pro-title">
+    <div class="modal-card">
+      <div class="modal-tag">EXPLODLE PRO</div>
+      <h2 id="pro-title" class="results-title">UNLOCK RANDOM BOMBS</h2>
+      <p class="modal-copy">
+        Today's <strong>Daily Bomb</strong> is always free! Upgrade to Pro to play unlimited fresh bombs without repeating categories:
+      </p>
+      <div class="rules-list">
+        <div class="rule-item"><strong>Unlimited Random Bombs:</strong> Tracks played categories so you always get fresh prompts first.</div>
+        <div class="rule-item"><strong>100% Ad-Free:</strong> Hides all display banner slots.</div>
+        <div class="rule-item"><strong>One-Time Unlock ($3.99):</strong> Secure checkout with instant access—no subscription.</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btn-pro-checkout" class="btn-primary">UNLOCK PRO ($3.99)</button>
+        <button type="button" class="btn-secondary" data-close-modal="pro-modal">MAYBE LATER</button>
+      </div>
+      <div id="pro-restore-wrap" class="pro-restore-wrap">
+        <button type="button" id="btn-toggle-restore" class="dev-preview-link">
+          Already bought Pro? Restore with license key
+        </button>
+        <form id="pro-restore-form" class="pro-restore-form hidden" autocomplete="off">
+          <input
+            type="text"
+            id="pro-license-input"
+            class="pro-restore-input"
+            placeholder="Paste license key or unlock code..."
+            aria-label="Explodle Pro license key"
+          />
+          <button type="submit" id="btn-pro-restore-submit" class="btn-secondary pro-restore-btn">RESTORE</button>
+        </form>
+        <div id="pro-restore-status" class="pro-restore-status" aria-live="polite"></div>
+      </div>
+      <button type="button" id="btn-dev-unlock-pro" class="dev-preview-link hidden">
+        Creator Preview: Unlock Locally to Test Random Bombs
+      </button>
+    </div>
+  </div>
+
+  <!-- Popup 3: +30s Rewarded Ad Hook -->
+  <div id="ad-revive-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="revive-title">
+    <div class="modal-card">
+      <div class="modal-art-header">
+        <img src="assets/partner-bomb.png" alt="Bomb" class="modal-bomb-art" />
+        <div>
+          <div class="modal-tag">00:00 — OUT OF TIME!</div>
+          <h2 id="revive-title" class="results-title title-loss">ABOUT TO EXPLODE!</h2>
+        </div>
+      </div>
+      <p class="modal-copy">
+        Watch a quick sponsor clip to hook up the Backup Battery and add <strong>+30 SECONDS</strong> to the clock!
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="btn-watch-ad" class="btn-primary btn-amber">WATCH SHORT AD (+30 SECONDS)</button>
+        <button type="button" id="btn-let-detonate" class="btn-secondary">LET IT BLOW UP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup 4: Results & Share Card -->
+  <div id="results-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="results-title">
+    <div class="modal-card">
+      <div class="modal-tag">RESULTS</div>
+      <h2 id="results-title" class="results-title title-win">BOMB DEFUSED!</h2>
+      <p id="results-subtitle" class="modal-copy"></p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="stat-played" class="stat-num">0</div>
+          <div class="stat-lbl">PLAYED</div>
+        </div>
+        <div class="stat-box">
+          <div id="stat-winrate" class="stat-num">0%</div>
+          <div class="stat-lbl">WIN %</div>
+        </div>
+        <div class="stat-box">
+          <div id="stat-streak" class="stat-num">0</div>
+          <div class="stat-lbl">STREAK</div>
+        </div>
+        <div class="stat-box">
+          <div id="stat-maxstreak" class="stat-num">0</div>
+          <div class="stat-lbl">BEST</div>
+        </div>
+      </div>
+
+      <pre id="share-text-preview" class="share-preview-box"></pre>
+
+      <div id="results-ad-slot" class="ad-slot-leaderboard hidden" style="margin-bottom: 14px;"></div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-copy-share" class="btn-primary">COPY SHARE RESULT</button>
+        <button type="button" id="btn-play-practice" class="btn-secondary">
+          NEW RANDOM BOMB <span class="pro-pill">PRO</span>
+        </button>
+        <button type="button" class="btn-secondary" data-close-modal="results-modal">VIEW BOARD</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/launch-config.js"></script>
+  <script src="data/categories.js"></script>
+  <script src="js/wires-svg.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

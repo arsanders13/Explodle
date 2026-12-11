@@ -1,0 +1,1319 @@
+/* ==========================================================================
+   EXPLODLE — Hacker Bunker + Isolated Hand-Drawn Widgets & Scattered Clocks
+   ========================================================================== */
+
+:root {
+  --ink: #12110f;
+  --bunker-bg: #181e1b;
+  --bunker-grid: rgba(152, 212, 178, 0.065);
+  --bg-paper: rgba(250, 244, 228, 0.92);
+  --bg-paper-solid: #faf4e4;
+  --bg-casing: rgba(34, 38, 35, 0.84);
+  --bg-casing-inner: rgba(20, 23, 21, 0.88);
+  --accent-yellow: #ffca18;
+  --accent-red: #ff384c;
+  --accent-green: #17d96f;
+  --accent-blue: #1c9cff;
+  --accent-orange: #ff7a14;
+  --font-title: "Black Ops One", "Impact", "Arial Black", sans-serif;
+  --font-display: "Arial Black", "Impact", "Trebuchet MS", sans-serif;
+  --font-body: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Space Mono", "Courier New", "Consolas", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bunker-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 202, 84, 0.14), transparent 58%),
+    radial-gradient(circle at 12% 35%, rgba(74, 222, 128, 0.08), transparent 40%),
+    radial-gradient(circle at 88% 70%, rgba(56, 189, 248, 0.08), transparent 42%),
+    linear-gradient(var(--bunker-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bunker-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 16px 36px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Bunker / Hacker-Space Backdrop + Her Isolated Pinned Widgets & 2:00 Clocks
+   -------------------------------------------------------------------------- */
+.bunker-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Visible semi-transparent drafting squares floating in the bunker space */
+.draft-square {
+  position: absolute;
+  border: 2px solid rgba(190, 226, 204, 0.18);
+  background: rgba(16, 28, 24, 0.24);
+  backdrop-filter: blur(1px);
+  border-radius: 6px;
+}
+
+.draft-sq-1 {
+  width: 190px;
+  height: 190px;
+  top: 4%;
+  left: 2%;
+  transform: rotate(-3deg);
+  border-style: dashed;
+}
+
+.draft-sq-2 {
+  width: 155px;
+  height: 155px;
+  bottom: 8%;
+  left: 4%;
+  transform: rotate(4deg);
+  border-color: rgba(255, 202, 24, 0.22);
+}
+
+.draft-sq-3 {
+  width: 220px;
+  height: 170px;
+  top: 9%;
+  right: 2%;
+  transform: rotate(2deg);
+  border-color: rgba(56, 189, 248, 0.2);
+}
+
+.draft-sq-4 {
+  width: 170px;
+  height: 170px;
+  bottom: 6%;
+  right: 3%;
+  transform: rotate(-4deg);
+  border-style: dashed;
+}
+
+/* Full-bunker sweeping cables layer sitting BEHIND pinned notes & game */
+.bunker-wires-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.92;
+}
+
+/* Taped Translucent Tracing-Paper Cards holding her EXACT unaltered isolated widgets */
+.pinned-widget {
+  position: absolute;
+  z-index: 2;
+  background: rgba(250, 244, 228, 0.24);
+  backdrop-filter: blur(2px);
+  border: 1.5px solid rgba(250, 244, 228, 0.26);
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.tape-strip {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 52px;
+  height: 16px;
+  background: rgba(246, 232, 184, 0.52);
+  border: 1px solid rgba(20, 17, 15, 0.25);
+  border-radius: 2px;
+}
+
+.widget-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 1. Her second hand-drawn "Explodle" (top-left bunker wall) */
+.pinned-drawn-title {
+  top: 26px;
+  left: 22px;
+  width: 195px;
+  transform: rotate(-5deg);
+  background: rgba(250, 244, 228, 0.32);
+}
+
+/* 2. Her isolated 3-wire widget + "Total needed 6" (top-right bunker wall) */
+.pinned-3wire {
+  top: 76px;
+  right: 18px;
+  width: 235px;
+  transform: rotate(3.5deg);
+}
+
+/* 3. Her isolated green knot widget (mid-left bunker wall) */
+.pinned-green-knot {
+  top: 48%;
+  left: 18px;
+  width: 132px;
+  transform: translateY(-50%) rotate(-4deg);
+}
+
+/* 4. Her isolated 2-wire red/blue braided widget (lower-right bunker wall) */
+.pinned-2wire {
+  bottom: 42px;
+  right: 26px;
+  width: 158px;
+  transform: rotate(-4.5deg);
+}
+
+/* 5. Her isolated "Type here!" box (bottom-left bunker workbench) */
+.pinned-typebox {
+  bottom: 28px;
+  left: 26px;
+  width: 185px;
+  transform: rotate(2.5deg);
+  background: rgba(250, 244, 228, 0.3);
+}
+
+/* Scattered unaltered 2:00 clocks around the screen */
+.scattered-clock {
+  position: absolute;
+  z-index: 2;
+  width: 118px;
+  height: auto;
+  border-radius: 6px;
+  opacity: 0.78;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.clock-scatter-1 {
+  top: 19%;
+  left: 34px;
+  transform: rotate(5deg);
+}
+
+.clock-scatter-2 {
+  top: 39%;
+  right: 22px;
+  width: 126px;
+  transform: rotate(-6deg);
+}
+
+.clock-scatter-3 {
+  bottom: 122px;
+  left: 14px;
+  width: 106px;
+  transform: rotate(-3deg);
+  opacity: 0.68;
+}
+
+/* Extra Optional Bunker Decor (beacon, oscilloscope, terminal) */
+.bunker-beacon {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(14, 18, 16, 0.65);
+  border: 1.5px solid rgba(255, 56, 76, 0.4);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+.beacon-bulb {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff384c;
+  box-shadow: 0 0 10px #ff384c;
+  animation: beaconPulse 1.4s infinite alternate;
+}
+
+@keyframes beaconPulse {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.beacon-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(250, 244, 228, 0.72);
+  letter-spacing: 1px;
+}
+
+.bunker-doodle {
+  position: absolute;
+  top: 56%;
+  transform: translateY(-50%);
+  width: 210px;
+  height: auto;
+  opacity: 0.55;
+}
+
+.doodle-left { left: 10px; }
+.doodle-right { right: 10px; }
+
+/* Keep foreground game & home screen above the bunker backdrop */
+.home-screen,
+.game-screen {
+  position: relative;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Fitting Stencil/Arcade Title ("EXPLODLE") outside any box + Unaltered Bomb
+   -------------------------------------------------------------------------- */
+.open-hero-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.open-brand-text {
+  font-family: var(--font-title);
+  font-size: clamp(44px, 5.8vw, 64px);
+  font-weight: 400;
+  letter-spacing: 3.5px;
+  color: #ffca18;
+  -webkit-text-stroke: 2px #0d100e;
+  text-shadow:
+    4px 5px 0 #0d100e,
+    0 0 22px rgba(255, 202, 24, 0.22);
+  line-height: 1;
+}
+
+.open-brand-sm {
+  font-size: 40px;
+  letter-spacing: 2.5px;
+  -webkit-text-stroke: 1.5px #0d100e;
+}
+
+.open-bomb-art {
+  height: 82px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+
+.open-topbar-brand {
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.open-topbar-brand:hover {
+  transform: translateY(-1px);
+}
+
+.topbar-bomb-art {
+  height: 56px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+
+/* --------------------------------------------------------------------------
+   Home / Intro Screen (Clean Centered Card — No giant raw photo box!)
+   -------------------------------------------------------------------------- */
+.home-screen {
+  width: 100%;
+  max-width: 620px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0 28px;
+}
+
+.home-card {
+  width: 100%;
+  background: rgba(250, 244, 228, 0.91);
+  backdrop-filter: blur(6px);
+  border: 4px solid var(--ink);
+  box-shadow: 8px 10px 0 rgba(10, 12, 10, 0.9);
+  border-radius: 18px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+}
+
+.home-header-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.home-drawn-signature {
+  height: 30px;
+  width: auto;
+  display: block;
+  opacity: 0.9;
+}
+
+.home-tagline {
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #363026;
+}
+
+/* Clickable Unaltered Bomb Start Button on Home Screen */
+.bomb-start-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.bomb-start-btn:hover {
+  transform: scale(1.06) rotate(-2deg);
+  filter: drop-shadow(0 0 18px rgba(255, 202, 24, 0.45));
+}
+
+.bomb-start-btn:active {
+  transform: scale(0.97);
+}
+
+.bomb-start-img {
+  height: 152px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+}
+
+.bomb-start-label {
+  background: var(--accent-green);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+  border-radius: 10px;
+  padding: 7px 20px;
+  font-family: var(--font-title);
+  font-size: 18px;
+  letter-spacing: 1.5px;
+}
+
+.home-secondary-btns {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Home Screen Stats Telemetry Strip */
+.home-stats-strip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.home-stat-cell {
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  border-radius: 10px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.home-stat-num {
+  font-family: var(--font-title);
+  font-size: 20px;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.home-stat-lbl {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  color: #5b5244;
+  letter-spacing: 0.4px;
+}
+
+.stats-grid-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.home-date-note {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #5b5244;
+}
+
+/* --------------------------------------------------------------------------
+   Game Wrapper & Top Navigation Bar
+   -------------------------------------------------------------------------- */
+.game-screen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.topbar {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-subtitle {
+  font-weight: 800;
+  font-size: 11.5px;
+  color: var(--ink);
+  background: var(--accent-yellow);
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 3px 9px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+
+.nav-btn:hover {
+  background-color: #ffffff;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+.nav-btn:active {
+  transform: translate(2px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.nav-btn.is-active {
+  background-color: var(--accent-yellow);
+}
+
+.nav-btn-demo {
+  background-color: var(--accent-orange);
+  color: var(--ink);
+}
+
+.pro-pill {
+  background: var(--ink);
+  color: var(--accent-yellow);
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Bomb Casing (Semi-Transparent Frosted Bunker Metal Frame)
+   -------------------------------------------------------------------------- */
+.bomb-chassis {
+  width: 100%;
+  max-width: 980px;
+  background-color: var(--bg-casing);
+  backdrop-filter: blur(5px);
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  box-shadow:
+    8px 10px 0 rgba(10, 12, 10, 0.92),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: 18px 20px 22px;
+  position: relative;
+}
+
+.hazard-trim {
+  height: 11px;
+  width: 100%;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  margin-bottom: 16px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent-yellow),
+    var(--accent-yellow) 14px,
+    var(--ink) 14px,
+    var(--ink) 28px
+  );
+}
+
+.chassis-exploded {
+  background-color: rgba(110, 22, 30, 0.92);
+  animation: screenShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* --------------------------------------------------------------------------
+   Top Bomb Status & Unaltered 2:00 / Live Countdown Clock
+   -------------------------------------------------------------------------- */
+.hud-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  background: var(--bg-paper);
+  border: 3.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 14px;
+  padding: 12px 18px;
+}
+
+.hud-meta-left,
+.hud-meta-right {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hud-meta-right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.hud-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  color: #5b5244;
+  text-transform: uppercase;
+}
+
+.hud-value {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.status-chip {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  width: fit-content;
+}
+
+.status-standby {
+  background: var(--accent-yellow);
+  color: var(--ink);
+}
+
+.status-armed {
+  background: var(--accent-red);
+  color: #ffffff;
+}
+
+.status-defused {
+  background: var(--accent-green);
+  color: var(--ink);
+}
+
+.status-detonated {
+  background: var(--ink);
+  color: var(--accent-red);
+}
+
+.hud-center-clock-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-clock-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hud-clock-art {
+  height: 62px;
+  width: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.led-timer-housing {
+  background: #110f0e;
+  border: 3.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px 26px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.12), 3px 3px 0 rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+.led-timer {
+  font-family: var(--font-mono);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ff384c;
+  line-height: 1;
+}
+
+.led-timer.timer-critical {
+  color: var(--accent-yellow);
+  animation: pulseCritical 0.45s infinite alternate;
+}
+
+@keyframes pulseCritical {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* --------------------------------------------------------------------------
+   SVG Wiring Bay
+   -------------------------------------------------------------------------- */
+.wiring-bay-container {
+  width: 100%;
+  background: var(--bg-casing-inner);
+  border: 3.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+#wiring-bay-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   7-Wire Cluster Selector Strip (Flex-proportional — NEVER overflows!)
+   -------------------------------------------------------------------------- */
+.wire-selector-strip {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.cluster-pill-group {
+  flex: var(--wire-count, 2) 1 0;
+  min-width: 0;
+  background: var(--bg-paper);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.cluster-group-label {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 6px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cluster-pill-row {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wire-tab-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 3px 0 var(--ink);
+  border-radius: 8px;
+  padding: 6px 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--ink);
+  text-align: left;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.wire-tab-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+
+.wire-tab-btn.is-active {
+  background: var(--accent-yellow);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+
+.wire-tab-btn.is-cut {
+  background: #d8f8e5;
+}
+
+.wire-tab-dot {
+  width: 12px;
+  height: 26px;
+  border-radius: 4px;
+  background: var(--wire-color);
+  border: 2px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.wire-tab-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wire-tab-cat {
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wire-tab-meta {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: #4a4238;
+}
+
+/* --------------------------------------------------------------------------
+   Rapid-Fire Typed Answer Console
+   -------------------------------------------------------------------------- */
+.input-console-box {
+  --active-wire-hex: #ffca18;
+  background: var(--bg-paper);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.console-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.active-wire-badge {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 4px 10px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  border-radius: 6px;
+  background: var(--active-wire-hex);
+  color: var(--ink);
+}
+
+.active-braid-status {
+  font-weight: 800;
+  font-size: 12.5px;
+  color: #3d352b;
+}
+
+.active-prompt-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.answer-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.answer-input {
+  flex: 1;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 800;
+  outline: none;
+}
+
+.answer-input:focus {
+  background: #fffdf5;
+  box-shadow: 0 0 0 3px var(--active-wire-hex);
+}
+
+.answer-submit-btn {
+  background: var(--active-wire-hex);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+  border-radius: 10px;
+  padding: 0 24px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.answer-submit-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+.answer-submit-btn:active {
+  transform: translate(2px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.console-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.accepted-answers-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.accepted-chip {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
+  background: var(--active-wire-hex);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.accepted-empty {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b5e4c;
+}
+
+.console-feedback {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.feedback-success { color: #0b8a42; }
+.feedback-reroute { color: #0969b8; }
+.feedback-warn { color: #d92638; }
+
+.shake-error {
+  animation: screenShake 0.28s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes screenShake {
+  10%, 90% { transform: translate3d(-4px, 0, 0); }
+  20%, 80% { transform: translate3d(6px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+  40%, 60% { transform: translate3d(8px, 0, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   Bottom AdSense Slot (Semi-transparent Bunker Box)
+   -------------------------------------------------------------------------- */
+.ad-slot-leaderboard {
+  width: 100%;
+  max-width: 980px;
+  min-height: 50px;
+  background: rgba(24, 32, 28, 0.62);
+  backdrop-filter: blur(4px);
+  border: 2px dashed rgba(190, 226, 204, 0.28);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  margin-top: 16px;
+}
+
+.ad-badge-tag {
+  font-family: var(--font-display);
+  font-size: 10px;
+  background: var(--accent-yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+.ad-placeholder-copy {
+  font-weight: 700;
+  font-size: 12px;
+  color: rgba(226, 236, 228, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   Popup Windows (Rules, Pro Unlock, +30s Ad Revive, Results)
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 12, 0.78);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-paper-solid);
+  border: 4px solid var(--ink);
+  box-shadow: 8px 10px 0 var(--ink);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.modal-art-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.modal-bomb-art {
+  height: 68px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.modal-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 900;
+  background: var(--accent-yellow);
+  border: 2px solid var(--ink);
+  padding: 2px 8px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+.results-title {
+  font-family: var(--font-title);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.title-win { color: #0b8a42; }
+.title-loss { color: var(--accent-red); }
+
+.modal-copy {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #3d352b;
+  margin-bottom: 16px;
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.rule-item {
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.stat-box {
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.stat-lbl {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: #6b5e4c;
+  margin-top: 2px;
+}
+
+.share-preview-box {
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: pre-wrap;
+  margin-bottom: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+  border: 3px solid var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--accent-green);
+  color: var(--ink);
+}
+
+.btn-amber {
+  background: var(--accent-yellow);
+  color: var(--ink);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.dev-preview-link {
+  display: block;
+  margin: 12px auto 0;
+  background: none;
+  border: none;
+  color: #6b5e4c;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pro-restore-wrap {
+  margin-top: 10px;
+}
+
+.pro-restore-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pro-restore-input {
+  flex: 1;
+  min-width: 0;
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pro-restore-btn {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  font-size: 11.5px;
+}
+
+.pro-restore-status {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  min-height: 16px;
+}
+
+.pro-restore-status.is-error {
+  color: #d92638;
+}
+
+.pro-restore-status.is-success {
+  color: #0b8a42;
+}
+
+.site-footer {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.footer-legal-link {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6b5e4c;
+  text-decoration: underline;
+}
+
+.footer-legal-light {
+  color: rgba(226, 236, 228, 0.55);
+}
+
+.footer-legal-light:hover {
+  color: #faf4e4;
+}
+
+/* Responsiveness: keep margins subtle on medium screens and hide side wall stickers on phones */
+@media (max-width: 1320px) {
+  .pinned-widget,
+  .scattered-clock {
+    opacity: 0.42;
+  }
+  .bunker-doodle {
+    opacity: 0.25;
+  }
+}
+
+@media (max-width: 780px) {
+  .pinned-widget,
+  .scattered-clock,
+  .bunker-doodle,
+  .bunker-wires-layer {
+    display: none;
+  }
+  .hud-row {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hud-meta-left,
+  .hud-meta-right {
+    align-items: center;
+    text-align: center;
+  }
+  .wire-selector-strip {
+    flex-direction: column;
+  }
+}
